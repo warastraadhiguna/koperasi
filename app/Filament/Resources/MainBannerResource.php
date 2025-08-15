@@ -90,12 +90,13 @@ class MainBannerResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->recordUrl(fn ($record) => null)
             ->columns([
                 TextColumn::make('title')->label('Judul')->searchable(['title']),
-                TextColumn::make('index')->label('Indeks'),
                 ImageColumn::make('image')
                     ->label('Gambar')
                     ->size(50), // Ukuran gambar
+                TextColumn::make('index')->label('Indeks'),
                 TextColumn::make('user.name')->label('User'),
             ])
             ->filters([

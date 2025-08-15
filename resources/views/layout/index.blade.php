@@ -9,7 +9,7 @@
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Favicon -->
-        <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/favicon.png') }}">
+        <link rel="shortcut icon" type="image/x-icon" href="{{ Storage::url($company->icon) }}">
         <!-- Material Design Iconic Font-V2.2.0 -->
         <link rel="stylesheet" href="{{ asset('css/material-design-iconic-font.min.css') }}">
         <!-- Font Awesome -->
@@ -42,6 +42,7 @@
         <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
         <!-- Modernizr js -->
         <script src="{{ asset('js/vendor/modernizr-2.8.3.min.js') }}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
     <body>
     <!--[if lt IE 8]>
@@ -102,6 +103,9 @@
         <script src="{{ asset('js/scrollUp.min.js') }}"></script>
         <!-- Main/Activator js -->
         <script src="{{ asset('js/main.js') }}"></script>
+
+        
+    @include('sweetalert::alert'), 
     </body>
 
 <!-- index30:23-->

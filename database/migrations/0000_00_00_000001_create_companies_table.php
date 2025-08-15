@@ -23,9 +23,14 @@ return new class () extends Migration {
             $table->string('email', 250)->nullable();
             $table->string('icon', 250);
             $table->string('image', 250);
+            $table->string('google_maps', 250)->nullable();
+            $table->string('facebook', 250)->nullable();
+            $table->string('youtube', 250)->nullable();
+            $table->string('instagram', 250)->nullable();
+            $table->text('google_maps_embed')->nullable();
+            $table->longText('about_us_content')->nullable();
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
-
         });
 
         DB::table('companies')->insert([
@@ -39,6 +44,12 @@ return new class () extends Migration {
             'email' => 'dummy@example.com',
             'icon' => 'images/company/icon.png',
             'image' => 'images/company/image.png',
+            'google_maps' => 'https://maps.app.goo.gl/JqyYsG5pEwSYECRY6',
+            'google_maps_embed' => 'https://maps.app.goo.gl/JqyYsG5pEwSYECRY6',
+            'facebook' => '',
+            'youtube' => '',
+            'instagram' => '',
+            'about_us_content' => '',
             'created_at' => now(),
             'updated_at' => now(),
         ]);

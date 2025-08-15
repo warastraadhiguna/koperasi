@@ -26,16 +26,20 @@
             <!-- Slider Area End Here -->
             <!-- Begin Li Banner Area -->
             <div class="col-lg-4 col-md-4 text-center pt-xs-30">
-                <div class="li-banner">
-                    <a href="#">
-                        <img src="{{ Storage::url($mainBanners[0]->image) }}" alt="">
-                    </a>
-                </div>
-                <div class="li-banner mt-15 mt-sm-30 mt-xs-30">
-                    <a href="#">
-                        <img src="{{ Storage::url($mainBanners[1]->image) }}" alt="">
-                    </a>
-                </div>
+                @if(sizeof($mainBanners)>0)
+                    <div class="li-banner">
+                        <a href="#">
+                            <img src="{{ Storage::url($mainBanners[0]->image) }}" alt="{{ $mainBanners[0]->title }}">
+                        </a>
+                    </div>
+                @endif
+                @if(sizeof($mainBanners)>0 && isset($mainBanners[1]))
+                    <div class="li-banner mt-15 mt-sm-30 mt-xs-30">
+                        <a href="#">
+                            <img src="{{ Storage::url($mainBanners[1]->image) }}" alt="{{ $mainBanners[1]->title }}">
+                        </a>
+                    </div>                
+                @endif
             </div>
             <!-- Li Banner Area End Here -->
         </div>

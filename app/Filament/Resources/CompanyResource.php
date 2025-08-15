@@ -54,8 +54,19 @@ class CompanyResource extends Resource
                             ->label('No Telepon')
                             ->required(),
                         TextInput::make('email')
+                            ->email()
                             ->label('Email')
                             ->required(),
+                        TextInput::make('google_maps')
+                            ->label('Google Maps'),
+                        TextInput::make('facebook')
+                            ->label('Facebook'),
+                        TextInput::make('youtube')
+                            ->label('Youtube'),
+                        TextInput::make('instagram')
+                            ->label('Instagram'),
+                        TextInput::make('google_maps_embed')
+                            ->label('Google Maps Embed'),
                         FileUpload::make('icon')
                             ->label('Icon')
                             // ->directory('images')

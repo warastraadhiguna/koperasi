@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactRequest;
 use App\Models\MainBanner;
+use App\Models\Message;
 use App\Models\Slider;
-use Illuminate\Http\Request;
+use Carbon\Carbon;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class HomeController extends Controller
 {
@@ -12,7 +15,7 @@ class HomeController extends Controller
     {
         $data = [
             'sliders' => Slider::orderBy('index')->where('index', ">", 0)->get(),
-            'mainBanners' => MainBanner::orderBy('index')->where('index', ">", 0)->limit(2)->get(),
+            'mainBanners' => MainBanner::orderBy('index')->where('index', ">", 0)->limit(5)->get(),
             // 'owners'  => Owner::orderBy('index')->get(),
             // 'projectCategories' => ProjectCategory::orderBy('index')->where('index', ">", "0")->get(),
             // 'blogs' => Blog::orderBy('index')->where('index', ">", "0")->limit(3)->get(),
@@ -20,5 +23,36 @@ class HomeController extends Controller
             // 'projectTotal' => Project::count()
         ];
         return view('home.index', $data);
+    }
+
+    public function aboutUs()
+    {
+        return view('about-us.index');
+    }
+
+    public function contactUs()
+    {
+        return view('contact-us.index');
+    }
+
+    public function sendMessage(ContactRequest $request)
+    {
+        $started = Carbon::createFromTimestamp($request->integer('form_started_at', now()->timestamp));
+        if (now()->diffInSeconds($started) > -2) {
+            Alert::warning('Peringatan', 'Data dalam antrian. Mohon tunggu 1 menit lagi');
+
+            return back();
+        }
+
+        Message::create([
+            'name' => $request->string('customerName'),
+            'phone' => $request->string('customerPhone'),
+            'subject' => $request->string('contactSubject'),
+            'message' => $request->string('contactMessage', '')
+        ]);
+
+        Alert::success('Sukses', 'Pesan Anda telah terkirim.');
+
+        return back();
     }
 }

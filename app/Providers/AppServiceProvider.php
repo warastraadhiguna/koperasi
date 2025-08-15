@@ -22,6 +22,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(100);
+
+        if (!Schema::hasTable('companies')) {
+            return;
+        }
+
+
         view()->share('company', Company::first());
     }
 }

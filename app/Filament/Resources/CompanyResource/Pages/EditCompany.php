@@ -9,11 +9,8 @@ use Filament\Resources\Pages\EditRecord;
 class EditCompany extends EditRecord
 {
     protected static string $resource = CompanyResource::class;
-
-    protected function getHeaderActions(): array
+    public function getBreadcrumbs(): array
     {
-        return [
-            Actions\DeleteAction::make(),
-        ];
+        return [];
     }
 }
