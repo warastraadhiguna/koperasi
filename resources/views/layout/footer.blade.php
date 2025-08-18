@@ -1,12 +1,12 @@
     <div class="footer">
         <!-- Begin Footer Static Top Area -->
-        @include('layout.footer.top')   
+        {{-- @include('layout.footer.top')    --}}
         <!-- Footer Static Top Area End Here -->
         <!-- Begin Footer Static Middle Area -->
         @include('layout.footer.information')   
         <!-- Footer Static Middle Area End Here -->
         <!-- Begin Footer Static Bottom Area -->
-        <div class="footer-static-bottom pt-55 pb-55">
+        <div class="footer-static-bottom pt-10 pb-10">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12">

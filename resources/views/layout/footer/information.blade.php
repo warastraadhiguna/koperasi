@@ -1,6 +1,6 @@
 <div class="footer-static-middle">
     <div class="container">
-        <div class="footer-logo-wrap pt-50 pb-35">
+        <div class="footer-logo-wrap pt-50 pb-10">
             <div class="row">
                 <!-- Begin Footer Logo Area -->
                 <div class="col-lg-4 col-md-6">
@@ -42,12 +42,11 @@
                 <!-- Begin Footer Block Area -->
                 <div class="col-lg-2 col-md-3 col-sm-6">
                     <div class="footer-block">
-                        <h3 class="footer-block-title">Tentang Kami</h3>
+                        <h3 class="footer-block-title">Informasi</h3>
                         <ul>
-                            <li><a href="#">Delivery</a></li>
-                            <li><a href="#">Legal Notice</a></li>
-                            <li><a href="#">About us</a></li>
-                            <li><a href="#">Contact us</a></li>
+                            <li><a href="{{ url('/')}}">Home</a></li>
+                            <li><a href="{{ url('/about-us')}}">Tentang Kami</a></li>
+                            <li><a href="{{ url('/contact-us')}}">Hubungi Kami</a></li>
                         </ul>
                     </div>
                 </div>
