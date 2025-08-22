@@ -11,9 +11,8 @@ return new class () extends Migration {
     public function up(): void
     {
         Schema::create('brands', function (Blueprint $table) {
-
             $table->tinyIncrements('id');
-            $table->smallInteger(column: 'user_id')->unsigned()->nullable();
+            $table->smallInteger(column: 'user_id')->unsigned();
             $table->string('name', 100);
             $table->string('description', 250)->nullable();
             $table->tinyInteger('index')->unsigned();
