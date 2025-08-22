@@ -152,6 +152,9 @@ class InventoryResource extends Resource
                     )
                     ->alignRight()
                     ->sortable(),
+                TextColumn::make('note')
+                    ->label('Catatan')
+                    ->wrap(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

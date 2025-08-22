@@ -17,6 +17,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
@@ -30,6 +31,7 @@ use Intervention\Image\Drivers\Gd\Driver;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class ProductResource extends Resource
 {
@@ -100,30 +102,33 @@ class ProductResource extends Resource
                 TextInput::make('original_price_view')
                     ->label('Harga Promo (tulis 0 => tidak dicantumkan)')
                     ->prefix('Rp')
-                    ->dehydrated(false)                // view only, tidak disimpan
-                    ->live(debounce: '600ms')          // ⬅️ format setelah berhenti 600ms
+                    ->default('0')
+                    // ⬇️ Ubah live debounce menjadi onBlur untuk update langsung saat blur
+                    ->live(onBlur: true)  // akan update state ketika field keluar fokus (lebih andal untuk simpan cepat)
+                    ->dehydrated(false)   // tetap tidak disimpan langsung ke model
                     ->afterStateHydrated(function (Set $set, $record) {
-                        $raw = $record?->original_price;
-                        $set('original_price_view', $raw !== null ? number_format((int) $raw, 0, ',', '.') : null);
+                        if ($record) {
+                            $raw = $record->original_price ?? 0;
+                            $set('original_price_view', number_format((int) $raw, 0, ',', '.'));
+                        }
                     })
                     ->afterStateUpdated(function ($state, Set $set) {
-                        // ambil hanya digit
                         $digits = $state ? preg_replace('/\D+/', '', (string) $state) : '';
                         // simpan ke hidden (DB)
-                        $set('original_price', $digits !== '' ? (int) $digits : null);
-                        // tampilkan kembali dengan ribuan (setelah debounce)
-                        $formatted = $digits !== '' ? number_format((int) $digits, 0, ',', '.') : '';
+                        $set('original_price', $digits !== '' ? (int) $digits : 0);
+                        // tampilkan lagi dalam format ribuan
+                        $formatted = $digits !== '' ? number_format((int) $digits, 0, ',', '.') : '0';
                         if ($state !== $formatted) {
                             $set('original_price_view', $formatted);
                         }
                     })
-                    ->extraAttributes(['inputmode' => 'numeric']) // keypad angka di mobile
-                    ->rules(['required']), // validasi tampilannya saja (wajib diisi)
+                    ->extraAttributes(['inputmode' => 'numeric'])
+                    ->rules(['required']),  // field tampilan wajib diisi (0 dianggap isi valid)
 
-                // ⬇️ yang DISIMPAN ke DB (angka polos)
                 Hidden::make('original_price')
+                    ->default(0)
                     ->rules(['integer','min:0'])
-                    ->required(),
+                    ->required(),  // 0 masih dianggap memenuhi required
 
                 TextInput::make('sale_price_view')
                     ->label('Harga Jual')
@@ -236,41 +241,44 @@ class ProductResource extends Resource
                             ->default(fn () => Auth::id())
                             ->required(),
 
-                        FileUpload::make('image')
-                            ->label('')
-                            ->image()
-                            ->disk('public')                         // simpan ke disk publik
-                            ->directory('images/product-images')     // storage/app/public/images/product-images
-                            ->imagePreviewHeight('170')
-                            ->openable()
-                            ->downloadable()
-                            ->required()
-                            ->afterStateUpdated(function (?TemporaryUploadedFile $file, Set $set) {
-                                if (! $file) {
-                                    return;
-                                }
+                    FileUpload::make('image')
+                        ->label('')
+                        ->image()
+                        ->disk('public')
+                        ->directory('images/product-images')
+                        ->imagePreviewHeight('170')
+                        ->openable()
+                        ->downloadable()
+                        ->getUploadedFileNameForStorageUsing(
+                            fn (TemporaryUploadedFile $file): string =>
+                                    'product-' . Str::uuid() . '.' . $file->getClientOriginalExtension()
+                        )
+                        ->saveUploadedFileUsing(function (TemporaryUploadedFile $file): string {
+                            $disk = 'public';
+                            $directory = 'images/product-images';
 
-                                // Simpan file ke disk public
-                                $ext   = $file->getClientOriginalExtension();
-                                $name  = 'slider'.time().'.'.$ext;
-                                $path  = $file->storePubliclyAs('images/product-images', $name, 'public');
+                            // simpan file
+                            $name = 'slider-' . Str::uuid() . '.' . $file->getClientOriginalExtension();
+                            $path = $file->storePubliclyAs($directory, $name, $disk); // ex: images/product-images/xxx.jpg
 
-                                // Resize & re-encode jika perlu (contoh 300x300)
-                                $abs   = Storage::disk('public')->path($path);
-                                $im    = new ImageManager(new Driver());
-                                $img   = $im->read($abs);
+                            // resize cover 300x300 lalu overwrite
+                            $abs  = Storage::disk($disk)->path($path);
+                            $im   = new ImageManager(new Driver());
+                            $img  = $im->read($abs);
 
-                                if ($img->width() !== 300 || $img->height() !== 300) {
-                                    $img = $img->cover(300, 300)->encode(new JpegEncoder(quality: 80));
-                                    Storage::disk('public')->put($path, (string) $img);
-                                }
+                            if ($img->width() !== 300 || $img->height() !== 300) {
+                                $img = $img->cover(300, 300)->encode(new JpegEncoder(quality: 80));
+                                Storage::disk($disk)->put($path, (string) $img);
+                            }
 
-                                // Penting: set sebagai STRING (bukan array), karena FileUpload single
-                                $set('image', $path);
-                            }),
+                            return $path; // STRING path final yg disimpan ke kolom `image`
+                        }),
                     ])
                     ->columns(1)
                     ->columnSpanFull()
+    ->hidden(fn (string $operation): bool => $operation === 'create')
+    // ➡️ Wajib diisi (minimal 1 item) hanya saat edit:
+    ->required(fn (string $operation): bool => $operation === 'edit')
 
             ]);
     }

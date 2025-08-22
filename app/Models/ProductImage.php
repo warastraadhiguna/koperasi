@@ -13,6 +13,8 @@ class ProductImage extends Model
         'image',
         'index',
     ];
+
+    protected $casts = ['image' => 'string'];
     protected static function boot()
     {
         parent::boot();
