@@ -10,16 +10,16 @@
                             <li class="megamenu-holder"><a href="shop-left-sidebar.html">Belanja</a>
                                 <ul class="megamenu hb-megamenu">
 
-                                    @foreach($navigation_displayed_categories as $key => $navigation_category)
-
-                                    <li><a href="shop-left-sidebar.html">{{ $navigation_category->name }}</a>
-                                        <ul>
-                                            @foreach($navigation_category->subcategories as $keySubcategory => $subcategory)
-                                                <li><a href="shop-3-column.html">{{ $subcategory->name }}</a></li> 
-                                            @endforeach
-                                        </ul>
-                                    </li>
-                                        
+                                    @foreach($categories as $key => $category)
+                                        @if($category->navigation_displayed === 1)
+                                            <li><a href="shop-left-sidebar.html">{{ $category->name }}</a>
+                                                <ul>
+                                                    @foreach($category->subcategories as $keySubcategory => $subcategory)
+                                                        <li><a href="shop-3-column.html">{{ $subcategory->name }}</a></li> 
+                                                    @endforeach
+                                                </ul>
+                                            </li>
+                                        @endif                                        
                                     @endforeach
                                 </ul>
                             </li> 

@@ -35,6 +35,11 @@ class HomeController extends Controller
         return view('contact-us.index');
     }
 
+    public function wishlist()
+    {
+        return view('product.wishlist');
+    }
+
     public function sendMessage(ContactRequest $request)
     {
         $started = Carbon::createFromTimestamp($request->integer('form_started_at', now()->timestamp));

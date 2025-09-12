@@ -31,6 +31,6 @@ class AppServiceProvider extends ServiceProvider
 
         view()->share('company', Company::first());
 
-        view()->share('navigation_displayed_categories', Category::with("subcategories")->orderBy('index')->where('index', ">", "0")->where('navigation_displayed', 1)->limit(4)->get());
+        view()->share('categories', Category::with("subcategories")->orderBy('index')->where('index', ">", "0")->get());
     }
 }

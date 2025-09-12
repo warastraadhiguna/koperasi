@@ -9,5 +9,6 @@ route::get('/about-us', [HomeController::class,'aboutUs']);
 
 route::get('/contact-us', [HomeController::class,'contactUs']);
 
-Route::post('/send-message', [HomeController::class, 'sendMessage'])
-    ->middleware('throttle:20,1');
+route::get('/wishlist', [HomeController::class,'wishlist']);
+
+route::post('/send-message', [HomeController::class, 'sendMessage'])->middleware('throttle:20,1');
