@@ -37,7 +37,15 @@ class CategoryResource extends Resource
                     ->offColor('danger')
                     ->required()
                     ->dehydrateStateUsing(fn (bool $state) => $state ? 1 : 0)
-                    ->afterStateHydrated(fn ($state, $set) => $set('landing_page_displayed', $state === 1))  ,
+                    ->afterStateHydrated(fn ($state, $set) => $set('landing_page_displayed', $state === 1)),
+
+                Toggle::make('navigation_displayed')
+                    ->label('Tampilkan di Navigasi')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->required()
+                    ->dehydrateStateUsing(fn (bool $state) => $state ? 1 : 0)
+                    ->afterStateHydrated(fn ($state, $set) => $set('navigation_displayed', $state === 1)),
                 TextInput::make('index')->label('Indeks (0 untuk tidak ditampilkan)')->minValue(0)->required(),
             ]);
     }
@@ -50,7 +58,12 @@ class CategoryResource extends Resource
                 TextColumn::make('name')->label('Nama')->searchable(['name']),
                 TextColumn::make('note')->label('Keterangan')->wrap(),
                 TextColumn::make('landing_page_displayed')
-                    ->label('Landing Page')
+                    ->label('Tampilkan di Landing Page')
+                    ->formatStateUsing(fn ($state) => $state === 1 ? 'Tampil' : 'Tidak')
+                    ->badge()
+                    ->color(fn ($state) => $state === 1 ? 'success' : 'gray'),
+                TextColumn::make('navigation_displayed')
+                    ->label('Tampilkan di Navigasi')
                     ->formatStateUsing(fn ($state) => $state === 1 ? 'Tampil' : 'Tidak')
                     ->badge()
                     ->color(fn ($state) => $state === 1 ? 'success' : 'gray'),

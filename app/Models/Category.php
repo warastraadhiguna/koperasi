@@ -11,6 +11,7 @@ class Category extends Model
         'name',
         'note',
         'landing_page_displayed',
+        'navigation_displayed',
         'index',
     ];
 

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
 use App\Models\Company;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -29,5 +30,7 @@ class AppServiceProvider extends ServiceProvider
 
 
         view()->share('company', Company::first());
+
+        view()->share('navigation_displayed_categories', Category::with("subcategories")->orderBy('index')->where('index', ">", "0")->where('navigation_displayed', 1)->limit(4)->get());
     }
 }

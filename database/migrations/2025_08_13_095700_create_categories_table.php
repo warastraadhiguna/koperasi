@@ -17,6 +17,7 @@ return new class () extends Migration {
             $table->string('name', 100);
             $table->string('note', 250)->nullable();
             $table->tinyInteger('landing_page_displayed')->unsigned()->default(0);
+            $table->tinyInteger('navigation_displayed')->unsigned()->default(0);
             $table->tinyInteger('index')->unsigned();
             $table->timestamps();
 
