@@ -19,6 +19,8 @@ class Product extends Model
         'discounted_sale_price1',
         'discounted_sale_price2',
         'rating',
+        'new_label',
+        'featured_product',
         'index',
     ];
 
@@ -52,5 +54,10 @@ class Product extends Model
     public function productImages()
     {
         return $this->hasMany(ProductImage::class)->orderBy('index');
+    }
+
+    public function inventories()
+    {
+        return $this->hasMany(Inventory::class)->orderBy('index');
     }
 }

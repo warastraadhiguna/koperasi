@@ -24,6 +24,9 @@ return new class () extends Migration {
             $table->decimal('discounted_sale_price1', 15, 0)->default(0);
             $table->decimal('discounted_sale_price2', 15, 0)->default(0);
             $table->tinyInteger('rating')->unsigned();
+            $table->tinyInteger('new_label')->unsigned()->default(0);
+            $table->tinyInteger('featured_product')->unsigned()->default(0);
+
             $table->tinyInteger('index')->unsigned();
             $table->timestamps();
 

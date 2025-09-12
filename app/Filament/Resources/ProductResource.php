@@ -12,6 +12,7 @@ use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -100,7 +101,7 @@ class ProductResource extends Resource
                 Textarea::make('description')->label('Deskripsi')->required(),
 
                 TextInput::make('original_price_view')
-                    ->label('Harga Promo (tulis 0 => tidak dicantumkan)')
+                    ->label('Harga Asli /Promo (tulis 0 => tidak dicantumkan)')
                     ->prefix('Rp')
                     ->default('0')
                     // ⬇️ Ubah live debounce menjadi onBlur untuk update langsung saat blur
@@ -228,6 +229,20 @@ class ProductResource extends Resource
                     ->default(3)        // opsional: nilai awal
                     ->rules(['integer','between:1,5']),   // validasi server
 
+                Toggle::make('new_label')
+                    ->label('Produk Baru')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->required()
+                    ->dehydrateStateUsing(fn (bool $state) => $state ? 1 : 0)
+                    ->afterStateHydrated(fn ($state, $set) => $set('new_label', $state === 1))  ,
+                Toggle::make('featured_product')
+                    ->label('Produk Unggulan')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->required()
+                    ->dehydrateStateUsing(fn (bool $state) => $state ? 1 : 0)
+                    ->afterStateHydrated(fn ($state, $set) => $set('featured_product', $state === 1))  ,
                 TextInput::make('index')->label('Indeks (0 untuk tidak ditampilkan)')->minValue(0)->required(),
 
                 Repeater::make('productImages')
@@ -276,9 +291,9 @@ class ProductResource extends Resource
                     ])
                     ->columns(1)
                     ->columnSpanFull()
-    ->hidden(fn (string $operation): bool => $operation === 'create')
-    // ➡️ Wajib diisi (minimal 1 item) hanya saat edit:
-    ->required(fn (string $operation): bool => $operation === 'edit')
+                    ->hidden(fn (string $operation): bool => $operation === 'create')
+                    // ➡️ Wajib diisi (minimal 1 item) hanya saat edit:
+                    ->required(fn (string $operation): bool => $operation === 'edit')
 
             ]);
     }
@@ -331,9 +346,9 @@ class ProductResource extends Resource
                     ->toggleable(),
 
 
-                // Harga Promo
+                // Harga Asli /Promo
                 TextColumn::make('original_price')
-                    ->label('Harga Promo')
+                    ->label('Harga Asli /Promo')
                     ->formatStateUsing(
                         fn ($state) =>
                         $state !== null ? 'Rp ' . number_format((int) $state, 0, ',', '.') : '-'
@@ -376,7 +391,16 @@ class ProductResource extends Resource
                         str_repeat('★', (int) $state) . str_repeat('☆', max(0, 5 - (int) $state))
                     )
                     ->sortable(),
-
+                TextColumn::make('new_label')
+                    ->label('Produk Baru?')
+                    ->formatStateUsing(fn ($state) => $state === 1 ? 'Ya' : 'Tidak')
+                    ->badge()
+                    ->color(fn ($state) => $state === 1 ? 'success' : 'gray'),
+                TextColumn::make('featured_product')
+                    ->label('Produk Unggulan?')
+                    ->formatStateUsing(fn ($state) => $state === 1 ? 'Ya' : 'Tidak')
+                    ->badge()
+                    ->color(fn ($state) => $state === 1 ? 'success' : 'gray'),
                 TextColumn::make('index')
                     ->label('Urut')
                     ->sortable()

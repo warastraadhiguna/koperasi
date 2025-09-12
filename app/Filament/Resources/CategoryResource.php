@@ -6,6 +6,7 @@ use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -29,6 +30,14 @@ class CategoryResource extends Resource
                     ->required(),
                 TextInput::make('name')->label('Nama')->required(),
                 TextInput::make('note')->label('Catatan'),
+
+                Toggle::make('landing_page_displayed')
+                    ->label('Tampilkan di Landing Page')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->required()
+                    ->dehydrateStateUsing(fn (bool $state) => $state ? 1 : 0)
+                    ->afterStateHydrated(fn ($state, $set) => $set('landing_page_displayed', $state === 1))  ,
                 TextInput::make('index')->label('Indeks (0 untuk tidak ditampilkan)')->minValue(0)->required(),
             ]);
     }
@@ -40,6 +49,11 @@ class CategoryResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Nama')->searchable(['name']),
                 TextColumn::make('note')->label('Keterangan')->wrap(),
+                TextColumn::make('landing_page_displayed')
+                    ->label('Landing Page')
+                    ->formatStateUsing(fn ($state) => $state === 1 ? 'Tampil' : 'Tidak')
+                    ->badge()
+                    ->color(fn ($state) => $state === 1 ? 'success' : 'gray'),
                 TextColumn::make('index')->label('Indeks'),
                 TextColumn::make('user.name')->label('User'),
             ])

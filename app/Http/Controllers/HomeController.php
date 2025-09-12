@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;
+use App\Models\Category;
 use App\Models\MainBanner;
 use App\Models\Message;
+use App\Models\Product;
 use App\Models\Slider;
 use Carbon\Carbon;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -16,11 +18,9 @@ class HomeController extends Controller
         $data = [
             'sliders' => Slider::orderBy('index')->where('index', ">", 0)->get(),
             'mainBanners' => MainBanner::orderBy('index')->where('index', ">", 0)->limit(5)->get(),
-            // 'owners'  => Owner::orderBy('index')->get(),
-            // 'projectCategories' => ProjectCategory::orderBy('index')->where('index', ">", "0")->get(),
-            // 'blogs' => Blog::orderBy('index')->where('index', ">", "0")->limit(3)->get(),
-            // 'teamMembers' => TeamMember::orderBy('index')->where('index', ">", "0")->get(),
-            // 'projectTotal' => Project::count()
+            'newProducts'  => Product::where('index', ">", 0)->where('new_label', 1)->orderBy('index')->get(),
+            'featuredProducts'  => Product::where('index', ">", 0)->where('featured_product', 1)->orderBy('index')->get(),
+            'displayed_categories' => Category::with("products", "products.subcategory")->orderBy('index')->where('index', ">", "0")->where('landing_page_displayed', 1)->get(),
         ];
         return view('home.index', $data);
     }

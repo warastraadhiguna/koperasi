@@ -10,6 +10,7 @@ class Category extends Model
         'user_id',
         'name',
         'note',
+        'landing_page_displayed',
         'index',
     ];
 
@@ -21,5 +22,17 @@ class Category extends Model
     public function subcategories()
     {
         return $this->hasMany(Subcategory::class);
+    }
+
+    public function products()
+    {
+        return $this->hasManyThrough(
+            Product::class,      // model akhir
+            Subcategory::class,  // model perantara
+            'category_id',       // FK di subcategories yang menunjuk ke categories
+            'subcategory_id',    // FK di products yang menunjuk ke subcategories
+            'id',                // PK di categories
+            'id'                 // PK di subcategories
+        );
     }
 }

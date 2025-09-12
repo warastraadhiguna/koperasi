@@ -10,11 +10,8 @@
     @include('home.static-banner');
     <!-- Li's Static Banner Area End Here -->
     <!-- Begin Li's Laptop Product Area -->
-    @include('home.product-area-1');
-    <!-- Li's Laptop Product Area End Here -->
-    <!-- Begin Li's TV & Audio Product Area -->
-    @include('home.product-area-2');
-    <!-- Li's TV & Audio Product Area End Here -->
+    @include('home.product-area-category');
+    <!-- Li's Laptop Product Area End Here --> 
     <!-- Begin Li's Static Home Area -->
     @include('home.static-home');
     <!-- Li's Static Home Area End Here -->
