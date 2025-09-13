@@ -43,7 +43,15 @@
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
                                             <li class="add-cart active"><a href="#">Add to cart</a></li>
-                                            <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
+                                            {{-- <li>
+                                                <form class="wishlist-form" action="{{ route('wishlist.store') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                                    <button type="submit" class="links-details" title="Tambah ke Wishlist" aria-label="Tambah ke Wishlist">
+                                                        <i class="fa fa-heart-o"></i>
+                                                    </button>
+                                                </form>
+                                            </li> --}}
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
                                     </div>

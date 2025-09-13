@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->spa()
+            ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('15rem')
             ->colors([
                 'primary' => Color::Amber,
