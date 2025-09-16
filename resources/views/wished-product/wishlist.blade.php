@@ -16,48 +16,38 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <form action="#">
-                        <div class="table-content table-responsive">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th class="li-product-remove">remove</th>
-                                        <th class="li-product-thumbnail">images</th>
-                                        <th class="cart-product-name">Product</th>
-                                        <th class="li-product-price">Unit Price</th>
-                                        <th class="li-product-stock-status">Stock Status</th>
-                                        <th class="li-product-add-cart">add to cart</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="li-product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
-                                        <td class="li-product-thumbnail"><a href="#"><img src="images/wishlist-thumb/1.jpg" alt=""></a></td>
-                                        <td class="li-product-name"><a href="#">Giro Civilia</a></td>
-                                        <td class="li-product-price"><span class="amount">$23.39</span></td>
-                                        <td class="li-product-stock-status"><span class="in-stock">in stock</span></td>
-                                        <td class="li-product-add-cart"><a href="#">add to cart</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="li-product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
-                                        <td class="li-product-thumbnail"><a href="#"><img src="images/wishlist-thumb/2.jpg" alt=""></a></td>
-                                        <td class="li-product-name"><a href="#">Pro Bike Shoes</a></td>
-                                        <td class="li-product-price"><span class="amount">$30.50</span></td>
-                                        <td class="li-product-stock-status"><span class="in-stock">in stock</span></td>
-                                        <td class="li-product-add-cart"><a href="#">add to cart</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="li-product-remove"><a href="#"><i class="fa fa-times"></i></a></td>
-                                        <td class="li-product-thumbnail"><a href="#"><img src="images/wishlist-thumb/3.jpg" alt=""></a></td>
-                                        <td class="li-product-name"><a href="#">Nero Urban Shoes</a></td>
-                                        <td class="li-product-price"><span class="amount">$40.19</span></td>
-                                        <td class="li-product-stock-status"><span class="out-stock">out stock</span></td>
-                                        <td class="li-product-add-cart"><a href="#">add to cart</a></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </form>
+                    <div class="table-content table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="li-product-remove">Hapus</th>
+                                    <th class="li-product-thumbnail">Gambar</th>
+                                    <th class="cart-product-name">Nama</th>
+                                    <th class="li-product-price">Harga</th>
+                                    {{-- <th class="li-product-stock-status">Stock Status</th> --}}
+                                    <th class="li-product-add-cart">Tambahkan ke Keranjang</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($wishedProducts as $key => $wishedProduct)
+                                <tr>
+                                    <td class="li-product-remove">
+                                        <form action="{{ route("wishlist.destroy",  $wishedProduct)}}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" onclick="return confirm('Anda yakin menghapus data ini?')" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-times"></i></button>      
+                                        </form>  
+                                    </td>
+                                    <td class="li-product-thumbnail"><a href="#"><img src="{{  Storage::url(optional($wishedProduct->product->productImages->first())->image) }}" alt=""></a></td>
+                                    <td class="li-product-name"><a href="#">{{ $wishedProduct->product->name }}</a></td>
+                                    <td class="li-product-price"><span class="amount">{{ 'Rp ' . number_format((int) $wishedProduct->product->sale_price, 0, ',', '.') }}</span></td>
+                                    {{-- <td class="li-product-stock-status"><span class="in-stock">in stock</span></td> --}}
+                                    <td class="li-product-add-cart"><a href="#">Tambahkan</a></td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

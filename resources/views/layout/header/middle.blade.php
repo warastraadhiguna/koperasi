@@ -4,7 +4,7 @@
             <!-- Begin Header Logo Area -->
             <div class="col-lg-3">
                 <div class="logo pb-sm-30 pb-xs-30">
-                    <a href="index.html">
+                    <a href="{{ route('home') }}">
                         <img src="{{ Storage::url($company->image) }}" alt="">
                     </a>
                 </div>
@@ -35,7 +35,7 @@
                         <!-- Begin Header Middle Wishlist Area -->
                         <li class="hm-wishlist">
                             <a href="{{ url('/wishlist')}}">
-                                <span class="cart-item-count wishlist-item-count">0</span>
+                                <span class="cart-item-count wishlist-item-count">{{ $wishedProductsCount }}</span>
                                 <i class="fa fa-heart-o"></i>
                             </a>
                         </li>

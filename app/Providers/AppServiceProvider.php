@@ -4,7 +4,10 @@ namespace App\Providers;
 
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\WishedProduct;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,5 +35,23 @@ class AppServiceProvider extends ServiceProvider
         view()->share('company', Company::first());
 
         view()->share('categories', Category::with("subcategories")->orderBy('index')->where('index', ">", "0")->get());
+
+
+        // View::composer('*', function ($view) {
+        //     $userId = Auth::id();
+        //     dd(Auth::id());
+        //     // hit DB sekali per request
+        //     $wishedProducts = $userId
+        //         ? once(fn () => WishedProduct::where('user_id', $userId)
+        //                 ->pluck('product_id')
+        //                 ->all())
+        //         : [];
+
+        //     $view->with('wishedProducts', $wishedProducts);
+        // });
+
+        // if (Auth::user()) {
+        //     view()->share('wishedProducts', WishedProduct::where("user_id", Auth::user()->id)->get());
+        // }
     }
 }

@@ -15,7 +15,7 @@ class WishedProductController extends Controller
      */
     public function index()
     {
-        return view('product.wishlist');
+        return view('wished-product.wishlist');
     }
 
     /**
@@ -42,14 +42,6 @@ class WishedProductController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
@@ -68,8 +60,12 @@ class WishedProductController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(WishedProduct $wishedProduct)
     {
-        //
+        abort_unless($wishedProduct->user_id === Auth::id(), 403);
+
+        $wishedProduct->delete();
+        Alert::success('Sukses', 'Data berhasil dihapus.');
+        return back();
     }
 }

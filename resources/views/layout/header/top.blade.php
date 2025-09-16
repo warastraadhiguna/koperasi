@@ -16,12 +16,26 @@
                     <ul class="ht-menu">
                         <!-- Begin Setting Area -->
                         <li>
-                            <div class="ht-setting-trigger"><span>Setting</span></div>
+                            <div class="ht-setting-trigger"><span>{{ Auth::check()? Auth::user()->name : "Setting" }}</span></div>
                             <div class="setting ht-setting">
                                 <ul class="ht-setting-list">
+                                    @auth
                                     <li><a href="login-register.html">My Account</a></li>
                                     <li><a href="checkout.html">Checkout</a></li>
-                                    <li><a href="login-register.html">Sign In</a></li>
+                                    <li>
+                                        <form action="{{ route('logout') }}" method="POST">
+                                            @csrf
+                                                <button class="register-button mt-0" type="submit">Logout</button>
+                                            </div>
+                                        </form>
+                                    </li>
+                                    @endauth
+                                    @guest
+                                        <form action="{{ route("login") }}" method="GET">
+                                            <input type="submit" class="register-button mt-0" value="Login" />
+                                        </form>
+                                        </li>
+                                    @endguest
                                 </ul>
                             </div>
                         </li>
