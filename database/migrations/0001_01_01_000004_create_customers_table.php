@@ -18,6 +18,7 @@ return new class () extends Migration {
             $table->string('phone', 50);
             $table->string('email', 50)->nullable();
             $table->text('note');
+            $table->tinyInteger('is_active')->unsigned()->default(1);
             $table->timestamps();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('restrict');
         });

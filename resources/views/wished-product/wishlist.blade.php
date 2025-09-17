@@ -35,7 +35,7 @@
                                         <form action="{{ route("wishlist.destroy",  $wishedProduct)}}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" onclick="return confirm('Anda yakin menghapus data ini?')" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-times"></i></button>      
+                                            <button onclick="return confirm('Anda yakin menghapus data ini?')" type="submit" class="btn btn-danger btn-sm"><i class="fa fa-times"></i></button>      
                                         </form>  
                                     </td>
                                     <td class="li-product-thumbnail"><a href="#"><img src="{{  Storage::url(optional($wishedProduct->product->productImages->first())->image) }}" alt=""></a></td>

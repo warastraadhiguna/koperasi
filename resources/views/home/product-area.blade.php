@@ -65,7 +65,17 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active">
+                                                <form class="wishlist-form" action="{{ route('transaction-detail.store') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                                    <input type="hidden" name="price" value="{{ $product->sale_price }}">
+                                                    <input type="hidden" name="quantity" value="1">                                                                                                        
+                                                    <button type="submit" class="links-details" title="Tambahkan ke Keranjang" aria-label="Tambahkan ke Keranjang">
+                                                        + KERANJANG
+                                                    </button>
+                                                </form>
+                                            </li>
                                             <li>
                                                 <form class="wishlist-form" action="{{ route('wishlist.store') }}" method="POST">
                                                     @csrf
@@ -121,7 +131,17 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active">
+                                                    {{-- <form class="wishlist-form" action="{{ route('transaction-detail.store') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                                    <input type="hidden" name="price" value="{{ $product->sale_price }}">
+                                                    <input type="hidden" name="quantity" value="1">                                                                                                        
+                                                    <button type="submit" class="links-details" title="Tambahkan ke Keranjang" aria-label="Tambahkan ke Keranjang">
+                                                        + KERANJANG
+                                                    </button> --}}
+                                                </form>
+                                            </li>
                                             {{-- <li>
                                                 <form class="wishlist-form" action="{{ route('wishlist.store') }}" method="POST">
                                                     @csrf
@@ -172,7 +192,7 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active"><a href="#">+ Keranjang</a></li>
                                             <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
@@ -213,7 +233,7 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active"><a href="#">+ Keranjang</a></li>
                                             <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
@@ -256,7 +276,7 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active"><a href="#">+ Keranjang</a></li>
                                             <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
@@ -297,7 +317,7 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active"><a href="#">+ Keranjang</a></li>
                                             <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
@@ -340,7 +360,7 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active"><a href="#">+ Keranjang</a></li>
                                             <li><a class="links-details" href="wishlist.html"><i class="fa fa-heart-o"></i></a></li>
                                             <li><a href="#" title="quick view" class="quick-view-btn" data-toggle="modal" data-target="#exampleModalCenter"><i class="fa fa-eye"></i></a></li>
                                         </ul>
@@ -399,7 +419,17 @@
                                     </div>
                                     <div class="add-actions">
                                         <ul class="add-actions-link">
-                                            <li class="add-cart active"><a href="#">Add to cart</a></li>
+                                            <li class="add-cart active">
+                                                <form class="wishlist-form" action="{{ route('transaction-detail.store') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                                    <input type="hidden" name="price" value="{{ $product->sale_price }}">
+                                                    <input type="hidden" name="quantity" value="1">                                                                                                        
+                                                    <button type="submit" class="links-details" title="Tambahkan ke Keranjang" aria-label="Tambahkan ke Keranjang">
+                                                        + KERANJANG
+                                                    </button>
+                                                </form>
+                                            </li>
                                             <li>
                                                 <form class="wishlist-form" action="{{ route('wishlist.store') }}" method="POST">
                                                     @csrf

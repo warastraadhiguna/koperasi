@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\TransactionStatusEnum;
+use App\Models\Transaction;
 use App\Models\WishedProduct;
 use Closure;
 use Illuminate\Http\Request;
@@ -24,9 +26,17 @@ class ShareNeededDataToViews
             ? WishedProduct::with("product")->where('user_id', $userId)->get()
             : [];
 
-        // variabel global untuk semua view (navbar, dst.)
+        $activeTransaction  = $userId
+            ? Transaction::with("transactionDetails", "transactionDetails.product", "transactionDetails.product.productImages")->where([["user_id",  $userId ], ["transaction_status_id", TransactionStatusEnum::Order->value]])->first()
+            : null;
+
+        View::share('activeDetailTransactionCount', $activeTransaction?->transactionDetails->count() ?? 0);
+        View::share('activeTransaction', $activeTransaction);
+
         View::share('wishedProducts', $wishedProducts);
         View::share('wishedProductsCount', count($wishedProducts));
         return $next($request);
+
+
     }
 }

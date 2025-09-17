@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TransactionDetailController;
 use App\Http\Controllers\WishedProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,5 +17,6 @@ route::post('/login', [LoginController::class,'store'])->name("login.store");
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 route::resource('wishlist', WishedProductController::class)->parameters(['wishlist' => 'wishedProduct'])->middleware("auth");
+route::resource('transaction-detail', TransactionDetailController::class)->middleware("auth");
 
 route::post('/send-message', [HomeController::class, 'sendMessage'])->middleware('throttle:20,1');
