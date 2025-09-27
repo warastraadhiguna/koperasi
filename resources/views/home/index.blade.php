@@ -16,10 +16,12 @@
     @include('home.static-home');
     <!-- Li's Static Home Area End Here -->
     <!-- Begin Li's Trending Product Area -->
-    @include('home.trending');
+    {{-- @include('home.trending'); --}}
     <!-- Li's Trending Product Area End Here -->
     <!-- Begin Li's Trendding Products Area -->
-    @include('home.best-seller');
+    @if(sizeof($bestSellerProducts)>0)
+        @include('home.best-seller');
+    @endif 
     <!-- Li's Trendding Products Area End Here -->
     <!-- Begin Quick View | Modal Area -->
     @include('home.quick-view-modal');

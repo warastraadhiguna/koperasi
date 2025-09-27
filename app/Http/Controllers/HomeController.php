@@ -8,7 +8,9 @@ use App\Models\MainBanner;
 use App\Models\Message;
 use App\Models\Product;
 use App\Models\Slider;
+use App\Models\TransactionDetail;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class HomeController extends Controller
@@ -16,10 +18,22 @@ class HomeController extends Controller
     public function index()
     {
         $data = [
-            'sliders' => Slider::orderBy('index')->where('index', ">", 0)->get(),
-            'mainBanners' => MainBanner::orderBy('index')->where('index', ">", 0)->limit(5)->get(),
-            'newProducts'  => Product::where('index', ">", 0)->where('new_label', 1)->orderBy('index')->get(),
-            'featuredProducts'  => Product::where('index', ">", 0)->where('featured_product', 1)->orderBy('index')->get(),
+            'sliders' => Slider::query()->orderBy('index')->where('index', ">", 0)->get(),
+            'mainBanners' => MainBanner::query()->orderBy('index')->where('index', ">", 0)->limit(5)->get(),
+            'newProducts' => Product::where('index', ">", 0)->where('new_label', 1)->orderBy('index')->get(),
+            'featuredProducts' => Product::query()->where('index', ">", 0)->where('featured_product', 1)->orderBy('index')->get(),
+            'bestSellerProducts' => TransactionDetail::query()
+            ->select('product_id', DB::raw('SUM(quantity) as total_sold'))
+            ->with(['product', 'product.productImages'])
+            ->whereHas(
+                'transaction',
+                fn ($q) =>
+                $q->where('transaction_status_id', '>', 1)
+            )
+            ->groupBy('product_id')
+            ->orderByDesc('total_sold')
+            ->take(10)
+            ->get(),
             'displayed_categories' => Category::with("products", "products.subcategory")->orderBy('index')->where('index', ">", "0")->where('landing_page_displayed', 1)->get(),
         ];
         return view('home.index', $data);
