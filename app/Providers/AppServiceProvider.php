@@ -31,27 +31,8 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
-
         view()->share('company', Company::first());
 
         view()->share('categories', Category::with("subcategories")->orderBy('index')->where('index', ">", "0")->get());
-
-
-        // View::composer('*', function ($view) {
-        //     $userId = Auth::id();
-        //     dd(Auth::id());
-        //     // hit DB sekali per request
-        //     $wishedProducts = $userId
-        //         ? once(fn () => WishedProduct::where('user_id', $userId)
-        //                 ->pluck('product_id')
-        //                 ->all())
-        //         : [];
-
-        //     $view->with('wishedProducts', $wishedProducts);
-        // });
-
-        // if (Auth::user()) {
-        //     view()->share('wishedProducts', WishedProduct::where("user_id", Auth::user()->id)->get());
-        // }
     }
 }

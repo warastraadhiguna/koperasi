@@ -12,8 +12,11 @@ class Transaction extends Model
         'customer_id',
         'transaction_status_id',
         'number',
-        'note',
         'transaction_date',
+        'shipping_name',
+        'shipping_phone',
+        'shipping_address',
+        'shipping_note',
     ];
 
     protected $casts = [

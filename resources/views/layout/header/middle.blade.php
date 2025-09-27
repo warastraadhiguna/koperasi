@@ -53,11 +53,12 @@
                                 <?php 
                                     $subtotal = 0;    
                                 ?>
+                                @if($activeTransaction)
                                 <ul class="minicart-product-list">
                                     @foreach($activeTransaction->transactionDetails as $key => $transactionDetail)
                                     <li>
                                         <a href="single-product.html" class="minicart-product-image">
-                                            <img src="{{  Storage::url(optional($transactionDetail->product->productImages->first())->image) }}" alt="cart products">
+                                            <img src="{{  Storage::url(optional($transactionDetail->product->productImages->first())->image) }}" alt="{{ $transactionDetail->product->name }}">
                                         </a>
                                         <div class="minicart-product-details">
                                             <h6><a href="single-product.html">{{ $transactionDetail->product->name }}</a></h6>
@@ -74,9 +75,10 @@
                                     ?>
                                     @endforeach
                                 </ul>
+                                @endif
                                 <p class="minicart-total">SUBTOTAL: <span>{{ 'Rp ' . number_format((int) $subtotal, 0, ',', '.') }}</span></p>
                                 <div class="minicart-button">
-                                    <a href="shopping-cart.html" class="li-button li-button-fullwidth li-button-dark">
+                                    <a href="{{ route("transaction.index") }}" class="li-button li-button-fullwidth li-button-dark">
                                         <span>Lihat Semua Keranjang</span>
                                     </a>
                                     {{-- <a href="checkout.html" class="li-button li-button-fullwidth">

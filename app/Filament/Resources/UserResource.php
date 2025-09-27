@@ -29,8 +29,18 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
+                TextInput::make('resident_identification_number')
+                ->label('NIK')
+                ->maxLength(50)
+                ->nullable() // validasi boleh kosong
+                ->rules(['nullable','string','max:50'])
+                // ubah '' (atau spasi) → null saat dehydrate (save)
+                ->dehydrateStateUsing(fn ($state) => filled(trim((string) $state)) ? trim((string)$state) : null)
+                // unique tapi abaikan record sendiri saat edit
+                ->unique(ignoreRecord: true),
                 TextInput::make('name')->label('Nama')->required(),
                 TextInput::make('email')->label('Email')->required()->unique(ignoreRecord: true),
+                TextInput::make('address')->label('Alamat')->required(),
                 Select::make('role_id')
                     ->label('Role')
                     ->relationship('role', 'name')
@@ -53,8 +63,10 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('resident_identification_number')->label('NIK')->searchable(),
                 TextColumn::make('name')->label('Nama')->searchable(),
                 TextColumn::make('email')->label('Email'),
+                TextColumn::make('address')->label('Alamat'),
                 TextColumn::make('role.name')->label('Role'),
                 TextColumn::make('user.name')->label('User'),
             ])

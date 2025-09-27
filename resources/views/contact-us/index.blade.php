@@ -57,7 +57,7 @@
                             <div class="form-group">
                                 <label for="customerName">Nama Anda <span class="required">*</span></label>
                                 <input type="text" id="customerName" name="customerName"
-                                required maxlength="100"
+                                required maxlength="200"
                                 pattern="[A-Za-z0-9]+" 
                                 autocomplete="name" value="{{ old('customerName') }}" />
                                 @error('customerName') <small class="text-danger">{{ $message }}</small> @enderror

@@ -16,7 +16,10 @@ return new class () extends Migration {
             $table->smallInteger(column: 'customer_id')->unsigned()->nullable();
             $table->tinyInteger('transaction_status_id')->unsigned()->default(1);
             $table->string('number', 15)->nullable();
-            $table->text('note')->nullable();
+            $table->string('shipping_name', 200)->nullable();
+            $table->string('shipping_phone', 50)->nullable();
+            $table->text('shipping_address')->nullable();
+            $table->text('shipping_note')->nullable();
             $table->date("transaction_date")->nullable();
             $table->timestamps();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('restrict');

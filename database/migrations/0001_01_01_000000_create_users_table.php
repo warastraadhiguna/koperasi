@@ -16,8 +16,11 @@ return new class () extends Migration {
             $table->smallIncrements('id');
             $table->smallInteger('user_id')->unsigned()->nullable();
             $table->tinyInteger('role_id')->unsigned()->default(2);
+            $table->string('resident_identification_number', 50)->nullable()->unique();
             $table->string('name', 191);
             $table->string('email', 191)->unique();
+            $table->string('phone', 50)->unique();
+            $table->text('address')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password', 191);
             $table->rememberToken();
@@ -30,8 +33,10 @@ return new class () extends Migration {
         DB::table('users')->insert([
             'user_id' => null,
             'role_id' => 1,
+            'resident_identification_number' => null,
             'name' => 'superadmin',
             'email' => 'superadmin@gmail.com',
+            'phone' => '',
             'password' => Hash::make('1'),
             'created_at' => now(),
             'updated_at' => now(),

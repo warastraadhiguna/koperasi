@@ -20,7 +20,7 @@
                             <div class="setting ht-setting">
                                 <ul class="ht-setting-list">
                                     @auth
-                                    <li><a href="login-register.html">My Account</a></li>
+                                    <li><a href="{{ route("user.index") }}">Akun</a></li>
                                     <li><a href="checkout.html">Checkout</a></li>
                                     <li>
                                         <form action="{{ route('logout') }}" method="POST">

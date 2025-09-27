@@ -42,7 +42,17 @@
                                     <td class="li-product-name"><a href="#">{{ $wishedProduct->product->name }}</a></td>
                                     <td class="li-product-price"><span class="amount">{{ 'Rp ' . number_format((int) $wishedProduct->product->sale_price, 0, ',', '.') }}</span></td>
                                     {{-- <td class="li-product-stock-status"><span class="in-stock">in stock</span></td> --}}
-                                    <td class="li-product-add-cart"><a href="#">Tambahkan</a></td>
+                                    <td class="li-product-add-cart">
+                                        <form class="wishlist-form" action="{{ route('transaction-detail.store') }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="product_id" value="{{ $wishedProduct->product->id }}">
+                                            <input type="hidden" name="price" value="{{ $wishedProduct->product->sale_price }}">
+                                            <input type="hidden" name="quantity" value="1">                                                                                                        
+                                            <button type="submit" class="btn btn-primary btn-sm" title="Tambahkan ke Keranjang" aria-label="Tambahkan ke Keranjang">
+                                                Tambahkan
+                                            </button>
+                                        </form>
+                                    </td>
                                 </tr>
                                 @endforeach
                             </tbody>
