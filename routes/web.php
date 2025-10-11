@@ -19,12 +19,15 @@ route::post('/login', [LoginController::class,'store'])->name("login.store");
 route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 route::resource('wishlist', WishedProductController::class)->parameters(['wishlist' => 'wishedProduct'])->middleware("auth");
-route::resource('transaction', TransactionController::class)->middleware("auth");
 
 route::post('transaction-update', [TransactionController::class, "transactionUpdate"])->name("transaction-update")->middleware("auth");
 
 
 route::middleware('auth')->group(function () {
+    route::resource('transaction', TransactionController::class);
+    route::get('/transaction-all', [TransactionController::class, 'showAll'])->name('transaction.all');
+
+    route::post('transaction-receipt', [TransactionController::class, "printReceipt"])->name("transaction.receipt");
     route::resource('transaction-detail', TransactionDetailController::class);
 
     route::get('/user', [UserController::class, 'index'])->name('user.index');

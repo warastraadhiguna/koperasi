@@ -21,7 +21,7 @@
                                 <ul class="ht-setting-list">
                                     @auth
                                     <li><a href="{{ route("user.index") }}">Akun</a></li>
-                                    <li><a href="checkout.html">Checkout</a></li>
+                                    <li><a href="{{ route("transaction.all") }}">Semua Pembelian</a></li>
                                     <li>
                                         <form action="{{ route('logout') }}" method="POST">
                                             @csrf

@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Enums\TransactionStatusEnum;
 use App\Http\Requests\CheckoutAddressRequest;
 use App\Models\Transaction;
+use App\Models\TransactionStatus;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -46,14 +48,66 @@ class TransactionController extends Controller
         return back()->with('success', 'Alamat pengiriman diperbarui.');
     }
 
-    public function show(string $id)
+    public function showAll(Request $request)
     {
-        //
+        $query = Transaction::query()
+            ->with('status')
+            ->where('user_id', Auth::id())
+            ->where('transaction_status_id', '>', 1);
+
+        $statusId = $request->input('transaction_status_id');
+        if ($statusId !== null && $statusId !== '') {
+            $query->where('transaction_status_id', (int) $statusId);
+        }
+
+        $startDateInput = $request->input('start_date') ?? Carbon::now()->format("Y-m-d");
+        try {
+            $startDate = Carbon::parse($startDateInput)->startOfDay();
+            $query->where('transaction_date', '>=', $startDate);
+        } catch (\Throwable $th) {
+            // ignore invalid date input
+        }
+
+        $endDateInput = $request->input('end_date') ?? Carbon::now()->format("Y-m-d");
+        try {
+            $endDate = Carbon::parse($endDateInput)->endOfDay();
+            $query->where('transaction_date', '<=', $endDate);
+        } catch (\Throwable $th) {
+            // ignore invalid date input
+        }
+
+        $transactions = $query
+            ->orderByDesc('transaction_date')
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('transaction.list', [
+            'transactions' => $transactions,
+            'statuses' => TransactionStatus::query()
+                ->where('id', '>', 1)
+                ->orderBy('name')
+                ->get(),
+            'filters' => [
+                'start_date' => $startDateInput,
+                'end_date' => $endDateInput,
+                'transaction_status_id' => $statusId,
+            ],
+        ]);
     }
 
-    public function edit(string $id)
+    public function printReceipt(Request $request)
     {
-        //
+        $transaction = Transaction::with("status", "transactionDetails")
+            ->where([["user_id", Auth::id()], ["transaction_status_id", ">" , 1]])
+            ->find($request->id);
+        $data = [
+            'title' => 'Jurnal Umum',
+            'transaction' => $transaction
+        ];
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadview('transaction.receipt', $data);
+        return $pdf->download('nota-' . $transaction->number);
     }
 
     public function update(Request $request, string $id)
